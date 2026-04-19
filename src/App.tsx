@@ -6,11 +6,26 @@
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { contentData } from './content';
+import { stContentData1 } from './st_content1';
+import { stContentData2 } from './st_content2';
 import { BookOpen, Menu, X, ChevronRight } from 'lucide-react';
 
+const allData = [
+  ...contentData.map(d => ({ ...d, subject: "Indian Polity" })),
+  ...stContentData1,
+  ...stContentData2
+];
+
 export default function App() {
-  const [activeBatch, setActiveBatch] = useState(contentData[0]);
+  const [activeBatch, setActiveBatch] = useState(allData[0]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Group content by subjects
+  const groupedContent = allData.reduce((acc, curr) => {
+    if (!acc[curr.subject]) acc[curr.subject] = [];
+    acc[curr.subject].push(curr);
+    return acc;
+  }, {} as Record<string, typeof allData>);
 
   return (
     <div className="flex bg-bg h-screen w-full text-text-main font-main overflow-hidden">
@@ -37,23 +52,28 @@ export default function App() {
           </button>
         </div>
         
-        <nav className="flex-1 overflow-y-auto w-full flex flex-col">
-          {contentData.map((batch) => (
-            <button
-              key={batch.id}
-              onClick={() => {
-                setActiveBatch(batch);
-                setSidebarOpen(false);
-              }}
-              className={`
-                w-full text-left px-5 py-3 text-[13px] flex items-center justify-between transition-all duration-200
-                ${activeBatch.id === batch.id 
-                  ? 'bg-accent text-white font-semibold' 
-                  : 'text-[#CBD5E1] hover:bg-white/5'}
-              `}
-            >
-              <span className="line-clamp-1">{batch.title}</span>
-            </button>
+        <nav className="flex-1 overflow-y-auto w-full flex flex-col py-2">
+          {Object.entries(groupedContent).map(([subject, batches]) => (
+            <div key={subject} className="mb-4">
+              <div className="px-5 py-2 text-[11px] font-bold text-[#94A3B8] uppercase tracking-[1px] opacity-80">{subject}</div>
+              {batches.map((batch) => (
+                <button
+                  key={batch.id}
+                  onClick={() => {
+                    setActiveBatch(batch);
+                    setSidebarOpen(false);
+                  }}
+                  className={`
+                    w-full text-left px-5 py-2.5 text-[13px] flex items-center justify-between transition-all duration-200
+                    ${activeBatch.id === batch.id 
+                      ? 'bg-accent text-white font-semibold' 
+                      : 'text-[#CBD5E1] hover:bg-white/5'}
+                  `}
+                >
+                  <span className="line-clamp-1 truncate block w-full">{batch.title}</span>
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
         
