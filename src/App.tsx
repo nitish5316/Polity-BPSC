@@ -8,12 +8,26 @@ import ReactMarkdown from 'react-markdown';
 import { contentData } from './content';
 import { stContentData1 } from './st_content1';
 import { stContentData2 } from './st_content2';
+import { ecoContentData1 } from './eco_content1';
+import { ecoContentData2 } from './eco_content2';
+import { ecoContentData3 } from './eco_content3';
+import { ecoContentData4 } from './eco_content4';
+import { geoContentData1 } from './geo_content1';
+import { geoContentData2 } from './geo_content2';
+import { geoContentData3 } from './geo_content3';
 import { BookOpen, Menu, X, ChevronRight } from 'lucide-react';
 
 const allData = [
   ...contentData.map(d => ({ ...d, subject: "Indian Polity" })),
   ...stContentData1,
-  ...stContentData2
+  ...stContentData2,
+  ...ecoContentData1,
+  ...ecoContentData2,
+  ...ecoContentData3,
+  ...ecoContentData4,
+  ...geoContentData1,
+  ...geoContentData2,
+  ...geoContentData3
 ];
 
 export default function App() {
