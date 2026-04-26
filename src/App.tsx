@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { contentData } from './content';
 import { stContentData1 } from './st_content1';
 import { stContentData2 } from './st_content2';
@@ -124,10 +125,13 @@ export default function App() {
             prose-h3:text-[16px]
             prose-p:text-[14px] prose-p:leading-[1.6] prose-p:text-text-main
             prose-ul:mt-2 prose-li:text-[14px] prose-li:leading-[1.6] prose-li:text-text-main prose-li:marker:text-accent
+            prose-table:w-full prose-table:border-collapse prose-table:my-4
+            prose-th:border prose-th:border-slate-300 prose-th:px-4 prose-th:py-2 prose-th:bg-slate-100 prose-th:text-left
+            prose-td:border prose-td:border-slate-300 prose-td:px-4 prose-td:py-2
             prose-strong:font-bold 
             prose-hr:my-8 prose-hr:border-[#E2E8F0]
             prose-blockquote:bg-highlight prose-blockquote:border-l-4 prose-blockquote:border-amber-500 prose-blockquote:px-4 prose-blockquote:py-2.5 prose-blockquote:rounded-r prose-blockquote:my-4 prose-blockquote:text-[13px] prose-blockquote:not-italic prose-blockquote:font-normal">
-            <ReactMarkdown>{activeBatch.markdown}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{activeBatch.markdown}</ReactMarkdown>
           </article>
         </div>
       </main>
